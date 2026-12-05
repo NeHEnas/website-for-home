@@ -5,5 +5,5 @@ body{ background-image: url(background.png); min-height: 100vh; display: grid; p
 .search{width: 280px;}
 .search-input{background-color: #3a3c3f92; border: 1px solid #c9c4c4; display: grid; gap: 12px; width: 100%; padding: 10px 16px; border-radius: 10px;}
 .info{}
-.main{}
+.main{width: 100%; display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr);}
 .widget{padding: 20px; width: 480px; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4; height: 160px; display: grid; gap: 12px;}
