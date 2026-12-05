@@ -1,0 +1,9 @@
+*{margin: 0; padding: 0; box-sizing: border-box; color: #c9c4c4;}
+body{ background-image: url(background.png); min-height: 100vh; display: grid; place-items: center;}
+.header{padding: 20px; width: 1520px; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4;}
+.title{}
+.search{width: 280px;}
+.search-input{background-color: #3a3c3f92; border: 1px solid #c9c4c4; display: grid; gap: 12px; width: 100%; padding: 10px 16px; border-radius: 10px;}
+.info{}
+.main{}
+.widget{padding: 20px; width: 480px; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4; height: 160px; display: grid; gap: 12px;}
