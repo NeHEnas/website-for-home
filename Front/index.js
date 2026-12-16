@@ -10,4 +10,18 @@ function updateHello() {
     helloEl.textContent = helloText;   
 }
 updateHello();
-setinterval(updateHello, 60 * 1000);
+setInterval(updateHello, 60 * 1000);
+
+function updateTime() {
+    const timeEl = document.getElementById("time")
+    if (!timeEl) return
+    const timeFormatter = new Intl.DateTimeFormat("pl-PL", { hour: "2-digit", minute: "2-digit", second: "2-digit", });
+
+function renderTime() {
+    timeEl.textContent = timeFormatter.format(new Date());
+}
+    renderTime();
+    setInterval(renderTime, 1000);
+
+}
+updateTime();
