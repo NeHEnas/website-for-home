@@ -4,32 +4,165 @@
 LiquidCrystal_I2C lcd(0x27, 16, 2);
 
 const int lm35Pin = A0;
+const int buttonPin = 2;
+
+bool screenOn = true;
+
+int lastButtonReading = HIGH;
+int buttonState = HIGH;
+
+unsigned long lastDebounceTime = 0;
+const unsigned long debounceDelay = 50;
+
+unsigned long lastUpdateTime = 0;
+const unsigned long updateInterval = 1000;
+
+float temperatureC = 0;
+
+// П
+byte letterP[8] = {
+  B11111,
+  B10001,
+  B10001,
+  B10001,
+  B10001,
+  B10001,
+  B10001,
+  B00000
+};
+
+// У
+byte letterU[8] = {
+  B10001,
+  B10001,
+  B01010,
+  B00100,
+  B01000,
+  B10000,
+  B10000,
+  B00000
+};
+
+// З
+byte letterZ[8] = {
+  B01110,
+  B10001,
+  B00001,
+  B00110,
+  B00001,
+  B10001,
+  B01110,
+  B00000
+};
+
+// Г
+byte letterG[8] = {
+  B11111,
+  B10000,
+  B10000,
+  B10000,
+  B10000,
+  B10000,
+  B10000,
+  B00000
+};
+
 
 void setup() {
+
   Serial.begin(9600);
+
+  pinMode(buttonPin, INPUT_PULLUP);
+
   lcd.init();
   lcd.backlight();
+
+  lcd.createChar(0, letterP);
+  lcd.createChar(1, letterU);
+  lcd.createChar(2, letterZ);
+  lcd.createChar(3, letterG);
+
   lcd.setCursor(0, 0);
-  lcd.print("Termometr");
+  lcd.print("TEPMOMETP");
+
   lcd.setCursor(0, 1);
-  lcd.print("Loading....");
+
+  lcd.write(byte(2));
+  lcd.print("A");
+  lcd.write(byte(3));
+  lcd.print("P");
+  lcd.write(byte(1));
+  lcd.write(byte(2));
+  lcd.print("KA.....");
+
   delay(1200);
   lcd.clear();
 }
 
-void loop() {
-  int rawValue = analogRead(lm35Pin);
-  float voltage = rawValue * (5.0 / 1024.0);
-  float temperatureC = voltage * 100.0;
-  Serial.print("Temp:");
-  Serial.print(temperatureC, 1);
-  Serial.println("C      ");
-  lcd.setCursor(0, 0);
-  lcd.print("Temp:");
-  lcd.setCursor(0, 1);
-  lcd.print(temperatureC, 1);
-  lcd.print((char)223); 
-  lcd.print("C      ");
 
-  delay(1000);
+void loop() {
+
+  int reading = digitalRead(buttonPin);
+
+  if (reading != lastButtonReading) {
+    lastDebounceTime = millis();
+  }
+
+  if (millis() - lastDebounceTime > debounceDelay) {
+
+    if (reading != buttonState) {
+
+      buttonState = reading;
+
+      if (buttonState == LOW) {
+
+        screenOn = !screenOn;
+
+        if (screenOn) {
+          lcd.backlight();
+          lcd.clear();
+          lastUpdateTime = 0;
+        }
+        else {
+          lcd.noBacklight();
+        }
+      }
+    }
+  }
+
+  lastButtonReading = reading;T
+
+  if (millis() - lastUpdateTime >= updateInterval) {
+
+    lastUpdateTime = millis();
+
+    int rawValue = analogRead(lm35Pin);
+
+    float voltage = rawValue * (5.0 / 1024.0);
+    temperatureC = voltage * 100.0;
+
+    Serial.print("Temperatura: ");
+    Serial.print(temperatureC, 1);
+    Serial.println(" C");
+
+    if (screenOn) {
+
+      lcd.setCursor(0, 0);
+      lcd.print("TEM");
+
+      lcd.write(byte(0)); // П
+
+      lcd.print("EPAT");
+
+      lcd.write(byte(1)); // У
+
+      lcd.print("PA");
+
+      lcd.setCursor(0, 1);
+
+      lcd.print(temperatureC, 1);
+      lcd.write(byte(223));
+      lcd.print("C       ");
+    }
+  }
 }
