@@ -15,7 +15,7 @@ setInterval(updateHello, 60 * 1000);
 function updateTime() {
     const timeEl = document.getElementById("time")
     if (!timeEl) return
-    const timeFormatter = new Intl.DateTimeFormat("pl-PL", { hour: "2-digit", minute: "2-digit", second: "2-digit", });
+    const timeFormatter = new Intl.DateTimeFormat("ru-Ru", { hour: "2-digit", minute: "2-digit", second: "2-digit", });
 
 function renderTime() {
     timeEl.textContent = timeFormatter.format(new Date());
@@ -25,3 +25,13 @@ function renderTime() {
 
 }
 updateTime();
+
+function updateDate(){
+    const dateEl = document.getElementById("date")
+    if (!dateEl) return
+    const dateFormatter = new Intl.DateTimeFormat("ru-Ru", { weekday: "long", day: "2-digit", month: "long", year: "numeric"});
+function renderDate() { dateEl.textContent = dateFormatter.format(new Date());}
+    renderDate();
+    setInterval(renderDate, 1000);
+}
+updateDate();
