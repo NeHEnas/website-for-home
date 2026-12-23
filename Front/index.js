@@ -42,5 +42,15 @@ function setupSearch() {
     const searchInput = document.getElementById("searchInput");
     const widgets = document.querySelectorAll(".main > div");
     if (!searchInput) return;
-
+    
+    searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+        
+        widgets.forEach(widget => {
+            const text = widget.textContent.toLowerCase();
+            const isMatch = text.includes(query);
+            widget.classList.toggle("hidden", !isMatch);
+         });
+    });
 }
+setupSearch();
