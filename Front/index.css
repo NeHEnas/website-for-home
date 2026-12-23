@@ -6,7 +6,7 @@ body{ background-image: url(background.png); min-height: 100vh; display: flex; g
 .search-input{background-color: #3a3c3f92; border: 1px solid #c9c4c4; display: grid; gap: 12px; width: 100%; padding: 10px 16px; border-radius: 10px;}
 .info{grid-area: info; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 28px;}
 .main{width: 100%; max-width: 1520px; display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr);}
-.widget{padding: 20px; width: 480px; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4; height: 400px; display: grid; gap: 12px;}
-.calendar{}
-.weather{}
+.widget{padding: 20px; width: 100%; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4; height: 400px; display: grid; gap: 12px;}
+.calendar{padding: 20px; width: 100%; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4; height: 400px; display: grid; gap: 12px;}
+.weather{padding: 20px; width: 100%; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4; height: 400px; display: grid; gap: 12px;}
 .hidden{display: none;}
