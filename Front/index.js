@@ -36,3 +36,11 @@ function renderDate() { dateEl.textContent = dateFormatter.format(new Date());}
     setInterval(renderDate, 1000);
 }
 updateDate();
+
+//поиск
+function setupSearch() {
+    const searchInput = document.getElementById("searchInput");
+    const widgets = document.querySelectorAll(".main > div");
+    if (!searchInput) return;
+
+}
