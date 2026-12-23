@@ -1,3 +1,4 @@
+//приветствие в зависимости от времени суток
 function updateHello() {
     const helloEl = document.getElementById("hello")
     if (!helloEl) return
@@ -11,7 +12,7 @@ function updateHello() {
 }
 updateHello();
 setInterval(updateHello, 60 * 1000);
-
+//время
 function updateTime() {
     const timeEl = document.getElementById("time")
     if (!timeEl) return
@@ -25,7 +26,7 @@ function renderTime() {
 
 }
 updateTime();
-
+//дата
 function updateDate(){
     const dateEl = document.getElementById("date")
     if (!dateEl) return
