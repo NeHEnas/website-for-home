@@ -1,5 +1,5 @@
 <?php
-session start();
+session_start();
 header("Content-Type: application/json");
 require_once("db.php");
 
@@ -10,11 +10,11 @@ $password = $data["password"];
 if(!$username || !$password){http_response_code(400); exit;}
 
 $stmt = $conn->prepare("SELECT id, password FROM users WHERE username = ?");
-$stmt -> bind_param("s", username);
+$stmt -> bind_param("s", $username);
 $stmt -> execute();
 $result = $stmt -> get_result();
 $user = $result -> fetch_assoc();
 
-if
-else
+if ($user && password_verify($password, $user["password"])) {$_SESSION["user_id"] = $user["id"]; http_response_code(200);}
+else {http_response_code(401);}
 ?>
