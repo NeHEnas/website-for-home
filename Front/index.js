@@ -30,7 +30,6 @@ function renderTime() {
 }
     renderTime();
     setInterval(renderTime, 1000);
-
 }
 updateTime();
 //дата
@@ -43,7 +42,6 @@ function renderDate() { dateEl.textContent = dateFormatter.format(new Date());}
     setInterval(renderDate, 1000);
 }
 updateDate();
-
 //поиск
 function setupSearch() {
     const searchInput = document.getElementById("searchInput");
@@ -61,3 +59,9 @@ function setupSearch() {
     });
 }
 setupSearch();
+//Отлючение сессии при закрытии вкладки
+async function checkAuth() {
+    if (!sessionStorage.getItem("tab_active")) {await fetch(API.logout, {method: "DELETE", credentials: "include"}); window.location.href = "/Front/login.html"; return;}
+    if (!res.ok) {window.location.href = "/Front/login.html";}
+}
+checkAuth();

@@ -7,8 +7,8 @@ form?.addEventListener("submit", async (event) => { event.preventDefault();
         method: "POST",
         headers: {"Content-Type": "application/json"},
         credentials: "include",
-        body: JSON.stringify({username, password})
-    });
-    if (res.ok) {window.location.href = "/Front/index.html";}
+        body: JSON.stringify({username, password})});
+    if (res.ok) {window.location.href = "/Front/index.html";}});
+if(res.ok) {sessionStorage.setItem("tab_active", "1"); window.location.href = "/Front/index.html";}
 
-});
+
