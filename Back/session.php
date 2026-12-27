@@ -1,9 +1,9 @@
 <?php
-require_once("db.php")
-username = &_POST ["username"];
-password = &_POST ["password"];
+session start();
+header("Content-Type: application/json");
+require_once("db.php");
 
-&sql = "INSERT INTO "table" (username,password) VALUES ("$username", "$password")" 
-
-
+$data = json (("php://input"), true);
+$username = 
+$password =
 ?>
