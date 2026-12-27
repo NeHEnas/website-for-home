@@ -9,11 +9,11 @@ $password = $data["password"];
 
 if(!$username || !$password){http_response_code(400); exit;}
 
-$stmt = $conn->prepare("SELECT id, password FROM users WHERE username = ?")
-$stmt ->
-$stmt ->
-$result =
-$user =
+$stmt = $conn->prepare("SELECT id, password FROM users WHERE username = ?");
+$stmt -> bind_param("s", username);
+$stmt -> execute();
+$result = $stmt -> get_result();
+$user = $result -> fetch_assoc();
 
 if
 else
