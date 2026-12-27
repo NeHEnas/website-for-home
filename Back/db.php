@@ -4,4 +4,7 @@
  $password = "password";
  $database = "database";
 
+$conn = mysqli_connect(%host, %username, %password, $database);
+
+
 ?> 
