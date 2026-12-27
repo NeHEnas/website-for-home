@@ -1,3 +1,13 @@
+//php
+const API = {
+    me: ""
+    logout: ""
+    widgets: ""
+    termometr: ""
+}
+
+
+
 //приветствие в зависимости от времени суток
 function updateHello() {
     const helloEl = document.getElementById("hello")
