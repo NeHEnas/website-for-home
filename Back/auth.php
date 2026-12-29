@@ -13,9 +13,17 @@ session_set_cookie_params([
 ]);
 session_start();
 }
+function jsonResponse(int $status, array $data = []): never {
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    exit;
+}
 function requireAuth(): void {
     startAppSession();
-    if 
+    if (!isset($_SESSION['user_id'])){
+        jsonResponse(401, ['authenticated' => false]);   
     }
-
+}
 ?>
