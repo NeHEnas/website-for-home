@@ -22,21 +22,14 @@
 </header>
 
 <main class="main">
-<div class="calendar"><p>Календарь</p></div>
-<div class="weather"><p>Погода</p><p id="hometemp">home temperature</p> <p id="outdoortemp">outdoor temperature</p></div>
-<div class="widget"> <p>Portainer</p> </div>
-<div class="widget"> <p>Uptime Kuma</p> </div>
-<div class="widget"> <p>AdGuard</p> </div>
-<div class="widget"> <p>Home Assistant</p> </div>
-<div class="widget"> <p>Router</p> </div>
-
+<div id="WidgetList"></div>
 </main>
 
 <div id ="widgetModal" class="modal hidden">
   <div class="modal-content">
-    <h4 id="">Новый виджет</h4>
+    <h4 id="modalTitle">Новый виджет</h4>
     <form id="widgetForm">
-      <input type="hidden" id="WidgetId">
+      <input type="hidden" id="widgetId">
       <label for="widgetTitle">Заголовок
         <input type="text" id="widgetTitle" name="title" required maxlength="50">
       </label>
