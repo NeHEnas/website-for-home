@@ -10,3 +10,4 @@ body{ background-image: url(../images/background.png); min-height: 100vh; displa
 .calendar{padding: 20px; width: 100%; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4; height: 400px; display: grid; gap: 12px;}
 .weather{padding: 20px; width: 100%; border-radius: 10px; background-color: #3a3c3f92; border: 1px solid #c9c4c4; height: 400px; display: grid; gap: 12px;}
 .hidden{display: none;}
+.btn-create{ }
